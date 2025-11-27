@@ -1,0 +1,27 @@
+
+services:
+  backend:
+    build:
+      context: ./Application-Code/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_DB_AUTH=false
+      - MONGO_CONN_STR=mongodb://db:27017/mydatabase
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./Application-Code/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api/tasks
+
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"

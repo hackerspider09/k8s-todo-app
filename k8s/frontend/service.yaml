@@ -1,0 +1,20 @@
+kind: Service
+apiVersion: v1
+
+metadata:
+  name: frontend-svc
+  labels:
+    app: frontend
+
+spec:
+  selector:
+    app: frontend
+  # type: NodePort
+  ports:
+    # - port: 3000
+    #   targetPort: 3000
+    #   nodePort: 30000
+    - name: http
+      protocol: TCP
+      port: 3000
+      targetPort: 3000

@@ -1,0 +1,10 @@
+1) after changing config map change annotaion of frontend or any other to redeploy it or use config map as volume
+
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+
+docker exec -it custom-kind-cluster-worker crictl rmi hackerspider09/node-backend:v2
+ docker exec -it custom-kind-cluster-worker2 crictl images
+
+
+#to see live logs 
+kubectl logs -f backend-deployment-85bf7c997-cfv9z

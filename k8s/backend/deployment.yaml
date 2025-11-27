@@ -1,0 +1,46 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: backend-deployment 
+  labels:
+    app: backend
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+        app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+      annotations:
+        configmap-update: "2025-10-21T00:00:02"
+    spec:
+      containers:
+        - name: backend
+          image: hackerspider09/node-backend:v2
+          ports:
+            - containerPort: 8000
+          env:
+            - name: USE_DB_AUTH
+              valueFrom:
+                configMapKeyRef:
+                  name: app-configmap
+                  key: USE_DB_AUTH
+            - name: MONGO_CONN_STR
+              valueFrom:
+                configMapKeyRef:
+                  name: app-configmap
+                  key: MONGO_CONN_STR
+            - name: MONGO_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: mongodb-username
+            - name: MONGO_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: mongodb-password

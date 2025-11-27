@@ -1,0 +1,31 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: frontend-deployment 
+  labels:
+    app: frontend
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+        app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+      annotations:
+        configmap-update: "2025-10-21T00:00:06"
+    spec:
+      containers:
+        - name: frontend
+          image: hackerspider09/node-frontend:v2
+          ports:
+            - containerPort: 3000
+          env:
+            - name: REACT_APP_BACKEND_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-configmap
+                  key: REACT_APP_BACKEND_URL
